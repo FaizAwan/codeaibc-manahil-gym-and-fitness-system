@@ -5,107 +5,302 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FitGym SaaS - Gym & Fitness Management System</title>
 <style>
+  /* ============================================================
+     FITGYM SAAS - MODERN DESIGN SYSTEM
+     ============================================================ */
+  :root {
+    --primary: #0ea5e9;
+    --primary-dark: #0284c7;
+    --secondary: #10b981;
+    --accent: #f59e0b;
+    --danger: #ef4444;
+    --dark: #0f172a;
+    --darker: #020617;
+    --card: rgba(30, 41, 59, 0.6);
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: rgba(255,255,255,0.08);
+    --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+    --radius: 16px;
+    --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: #f8f9fa; }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--darker);
+    overflow-x: hidden;
+  }
+
   a { text-decoration: none; color: inherit; }
   img { max-width: 100%; display: block; }
+
+  /* ============================================================
+     UTILITIES
+     ============================================================ */
   .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-  .btn { display: inline-block; padding: 10px 24px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s; }
-  .btn-primary { background: #2563eb; color: #fff; }
-  .btn-primary:hover { background: #1d4ed8; }
-  .btn-outline { background: transparent; color: #2563eb; border: 2px solid #2563eb; }
-  .btn-outline:hover { background: #2563eb; color: #fff; }
-  .btn-danger { background: #dc2626; color: #fff; }
-  .btn-danger:hover { background: #b91c1c; }
-  .btn-success { background: #059669; color: #fff; }
-  .btn-success:hover { background: #047857; }
-  .btn-sm { padding: 6px 12px; font-size: 13px; }
-  .card { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 24px; margin-bottom: 24px; }
-  .badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
-  .badge-success { background: #d1fae5; color: #065f46; }
-  .badge-warning { background: #fef3c7; color: #92400e; }
-  .badge-danger { background: #fee2e2; color: #991b1b; }
-  .badge-info { background: #dbeafe; color: #1e40af; }
-  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-  .stat-card { background: #fff; padding: 24px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center; }
-  .stat-card h3 { font-size: 32px; color: #2563eb; margin-bottom: 8px; }
-  .stat-card p { color: #6b7280; font-size: 14px; }
-  table { width: 100%; border-collapse: collapse; margin-top: 16px; }
-  th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #e5e7eb; }
-  th { background: #f3f4f6; font-weight: 600; color: #374151; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
-  tr:hover { background: #f9fafb; }
-  .form-group { margin-bottom: 16px; }
-  .form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; color: #374151; }
-  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; }
-  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #2563eb; ring: 2px solid rgba(37,99,235,0.2); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--transition);
+    letter-spacing: 0.3px;
+  }
+
+  .btn:active { transform: scale(0.96); }
+
+  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4); }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(14, 165, 233, 0.5); }
+  .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary); color: #fff; transform: translateY(-2px); }
+  .btn-danger { background: var(--danger); color: #fff; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4); }
+  .btn-danger:hover { background: #dc2626; transform: translateY(-2px); }
+  .btn-success { background: var(--secondary); color: #fff; }
+  .btn-success:hover { background: #059669; transform: translateY(-2px); }
+  .btn-sm { padding: 8px 16px; font-size: 13px; }
+  .w-full { width: 100%; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .badge-success { background: rgba(16, 185, 129, 0.15); color: var(--secondary); }
+  .badge-danger { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+  .badge-warning { background: rgba(245, 158, 11, 0.15); color: var(--accent); }
+  .badge-info { background: rgba(14, 165, 233, 0.15); color: var(--primary); }
+
+  .card {
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(14, 165, 233, 0.3); }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+
+  .stat-card {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.7));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+  }
+  .stat-card h3 { font-size: 34px; color: var(--text); margin-bottom: 6px; font-weight: 800; }
+  .stat-card p { color: var(--text-muted); font-size: 14px; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; background: var(--card); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+  th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: rgba(15, 23, 42, 0.4); font-weight: 700; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; }
+  tr { transition: var(--transition); }
+  tr:hover { background: rgba(14, 165, 233, 0.05); }
+  td { color: var(--text); font-size: 14px; }
+
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 10px;
+    font-size: 14px; background: rgba(15, 23, 42, 0.4); color: var(--text); transition: var(--transition);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+  }
+
   .row { display: flex; gap: 16px; flex-wrap: wrap; }
   .col-6 { flex: 1 1 300px; }
   .text-center { text-align: center; }
-  .text-right { text-align: right; }
   .mt-20 { margin-top: 20px; }
   .mb-20 { margin-bottom: 20px; }
   .hidden { display: none !important; }
-  .alert { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; }
-  .alert-success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
-  .alert-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-  .alert-info { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
-  .search-box { position: relative; max-width: 400px; margin: 0 auto 20px auto; }
-  .search-box input { width: 100%; padding: 10px 40px 10px 16px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; }
-  .search-box .btn { position: absolute; right: 6px; top: 6px; bottom: 6px; padding: 0 14px; font-size: 13px; }
-  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+
+  .alert { padding: 14px 18px; border-radius: 10px; margin-bottom: 16px; font-size: 14px; font-weight: 500; border: 1px solid transparent; }
+  .alert-success { background: rgba(16, 185, 129, 0.1); color: var(--secondary); border-color: rgba(16, 185, 129, 0.2); }
+  .alert-danger { background: rgba(239, 68, 68, 0.1); color: var(--danger); border-color: rgba(239, 68, 68, 0.2); }
+  .alert-info { background: rgba(14, 165, 233, 0.1); color: var(--primary); border-color: rgba(14, 165, 233, 0.2); }
+
+  .search-box { position: relative; max-width: 420px; margin: 0 auto 24px auto; }
+  .search-box input { width: 100%; padding: 12px 44px 12px 18px; border: 1px solid var(--border); border-radius: 12px; font-size: 14px; background: rgba(15, 23, 42, 0.4); color: var(--text); }
+  .search-box input::placeholder { color: var(--text-muted); }
+  .search-box .btn { position: absolute; right: 8px; top: 8px; bottom: 8px; padding: 0 16px; font-size: 13px; }
+
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+  /* ============================================================
+     MODALS
+     ============================================================ */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(2, 6, 23, 0.7);
+    backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.35s;
+  }
   .modal-overlay.open { opacity: 1; pointer-events: auto; }
-  .modal { background: #fff; padding: 24px; border-radius: 10px; width: 90%; max-width: 500px; max-height: 90vh; overflow-y: auto; transform: translateY(20px); transition: transform 0.3s; }
+  .modal {
+    background: var(--card); padding: 32px; border-radius: var(--radius);
+    width: 90%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+    border: 1px solid var(--border); box-shadow: var(--shadow);
+    transform: translateY(30px); transition: transform 0.35s;
+  }
   .modal-overlay.open .modal { transform: translateY(0); }
-  .modal h3 { margin-bottom: 16px; color: #111827; }
-  .close-modal { position: absolute; top: 12px; right: 16px; font-size: 24px; cursor: pointer; color: #6b7280; }
-  .printable { background: #fff; padding: 30px; }
-  .printable h1 { text-align: center; color: #111827; margin-bottom: 8px; }
-  .printable h2 { text-align: center; color: #4b5563; margin-bottom: 24px; font-size: 18px; }
+  .modal h3 { margin-bottom: 20px; color: var(--text); font-size: 20px; }
+  .close-modal {
+    position: absolute; top: 16px; right: 20px; font-size: 28px;
+    cursor: pointer; color: var(--text-muted); line-height: 1;
+  }
+  .close-modal:hover { color: var(--text); }
+
+  /* ============================================================
+     NAVIGATION
+     ============================================================ */
+  nav {
+    background: rgba(2, 6, 23, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0; position: sticky; top: 0; z-index: 100;
+  }
+  nav .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+  .logo { font-size: 26px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+  .logo span { color: var(--primary); }
+  .nav-links { display: flex; gap: 26px; list-style: none; }
+  .nav-links a { color: var(--text-muted); font-weight: 600; font-size: 14px; transition: var(--transition); }
+  .nav-links a:hover { color: var(--primary); }
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  .hero {
+    background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+    color: #fff; padding: 100px 0; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle at 30% 30%, rgba(14, 165, 233, 0.15), transparent 60%);
+    pointer-events: none;
+  }
+  .hero h1 { font-size: 48px; margin-bottom: 16px; line-height: 1.15; letter-spacing: -1px; }
+  .hero h1 span { color: var(--primary); }
+  .hero p { font-size: 20px; color: var(--text-muted); margin-bottom: 32px; max-width: 700px; margin-left: auto; margin-right: auto; }
+  .hero .btn { padding: 16px 36px; font-size: 17px; }
+
+  /* ============================================================
+     SECTIONS
+     ============================================================ */
+  section { padding: 80px 0; }
+  section.features { background: rgba(15, 23, 42, 0.3); }
+
+  .page-header { margin-bottom: 32px; }
+  .page-header h1 { font-size: 32px; color: var(--text); margin-bottom: 8px; font-weight: 800; }
+  .page-header p { color: var(--text-muted); font-size: 15px; }
+
+  .feature-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 32px 24px; border-radius: var(--radius); text-align: center;
+    transition: var(--transition);
+  }
+  .feature-card:hover { transform: translateY(-6px); border-color: rgba(14, 165, 233, 0.3); }
+  .feature-card h3 { font-size: 20px; margin-bottom: 12px; color: var(--text); }
+  .feature-card p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+
+  .pricing-card {
+    background: var(--card); border: 2px solid var(--border);
+    padding: 36px 24px; border-radius: var(--radius); text-align: center;
+    position: relative; transition: var(--transition);
+  }
+  .pricing-card.popular { border-color: var(--primary); background: rgba(14, 165, 233, 0.05); }
+  .pricing-card.popular::after {
+    content: 'POPULAR'; position: absolute; top: 12px; right: 14px;
+    background: var(--primary); color: #fff; font-size: 11px; font-weight: 800;
+    padding: 4px 12px; border-radius: 20px; text-transform: uppercase;
+  }
+  .price { font-size: 40px; font-weight: 800; color: var(--text); margin: 14px 0; }
+  .price span { font-size: 18px; color: var(--text-muted); font-weight: 500; }
+  .pricing-card ul { list-style: none; margin: 26px 0; text-align: left; }
+  .pricing-card li { padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 14px; }
+  .pricing-card li:before { content: "✓ "; color: var(--secondary); font-weight: bold; margin-right: 8px; }
+
+  /* ============================================================
+     DASHBOARD / STATS
+     ============================================================ */
+  .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-bottom: 28px; }
+  .tenant-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--primary); color: #fff; padding: 6px 12px;
+    border-radius: 20px; font-size: 12px; font-weight: 700; margin-left: 10px;
+  }
+  .empty-state { text-align: center; padding: 56px 24px; color: var(--text-muted); }
+  .empty-state h3 { color: var(--text); margin-bottom: 8px; }
+
+  .expired-row { background: rgba(239, 68, 68, 0.06) !important; }
+  .expiring-soon-row { background: rgba(245, 158, 11, 0.06) !important; }
+
+  /* ============================================================
+     PRINTABLE REPORTS
+     ============================================================ */
+  .printable { background: #fff; color: #111; padding: 32px; border-radius: var(--radius); }
+  .printable h1 { text-align: center; color: #111; margin-bottom: 6px; font-size: 28px; }
+  .printable h2 { text-align: center; color: #475569; margin-bottom: 24px; font-size: 18px; }
   .print-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-  .print-table th, .print-table td { border: 1px solid #9ca3af; padding: 8px 12px; font-size: 13px; }
-  .print-table th { background: #e5e7eb; }
+  .print-table th, .print-table td { border: 1px solid #cbd5e1; padding: 10px 14px; font-size: 13px; }
+  .print-table th { background: #f1f5f9; color: #475569; }
+
   @media print { .no-print { display: none !important; } }
-  nav { background: #111827; padding: 16px 0; position: sticky; top: 0; z-index: 100; }
-  nav .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-  .logo { font-size: 24px; font-weight: 800; color: #fff; }
-  .logo span { color: #2563eb; }
-  .nav-links { display: flex; gap: 24px; list-style: none; }
-  .nav-links a { color: #d1d5db; font-weight: 500; font-size: 14px; }
-  .nav-links a:hover { color: #fff; }
-  .hero { background: linear-gradient(135deg, #1f2937 0%, #111827 100%); color: #fff; padding: 80px 0; text-align: center; }
-  .hero h1 { font-size: 42px; margin-bottom: 16px; line-height: 1.2; }
-  .hero h1 span { color: #3b82f6; }
-  .hero p { font-size: 18px; color: #cbd5e1; margin-bottom: 28px; max-width: 700px; margin-left: auto; margin-right: auto; }
-  .features { padding: 60px 0; background: #fff; }
-  .features h2 { text-align: center; font-size: 30px; margin-bottom: 40px; color: #111827; }
-  .feature-card { background: #f9fafb; padding: 30px; border-radius: 10px; text-align: center; border: 1px solid #e5e7eb; }
-  .feature-card h3 { font-size: 20px; margin-bottom: 12px; color: #111827; }
-  .feature-card p { color: #6b7280; font-size: 14px; }
-  .pricing { padding: 60px 0; background: #f8f9fa; }
-  .pricing h2 { text-align: center; font-size: 30px; margin-bottom: 40px; color: #111827; }
-  .pricing-card { background: #fff; padding: 32px; border-radius: 10px; border: 2px solid #e5e7eb; text-align: center; }
-  .pricing-card.popular { border-color: #2563eb; transform: scale(1.05); }
-  .price { font-size: 36px; font-weight: 800; color: #111827; margin: 16px 0; }
-  .price span { font-size: 16px; color: #6b7280; }
-  .pricing-card ul { list-style: none; margin: 24px 0; text-align: left; }
-  .pricing-card li { padding: 10px 0; border-bottom: 1px solid #f3f4f6; color: #4b5563; font-size: 14px; }
-  .pricing-card li:before { content: "✓ "; color: #059669; font-weight: bold; margin-right: 8px; }
-  .contact { padding: 60px 0; background: #fff; }
-  .contact h2 { text-align: center; font-size: 30px; margin-bottom: 40px; color: #111827; }
-  footer { background: #111827; color: #9ca3af; padding: 40px 0; text-align: center; }
-  footer p { font-size: 14px; margin-top: 16px; }
-  .page-header { margin-bottom: 24px; }
-  .page-header h1 { font-size: 28px; color: #111827; margin-bottom: 8px; }
-  .page-header p { color: #6b7280; font-size: 14px; }
-  .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 24px; }
-  .tenant-badge { display: inline-block; background: #2563eb; color: #fff; padding: 4px 10px; border-radius: 12px; font-size: 12px; margin-left: 8px; }
-  .empty-state { text-align: center; padding: 48px 24px; color: #6b7280; }
-  .empty-state h3 { color: #374151; margin-bottom: 8px; }
-  .expired-row { background: #fef2f2 !important; }
-  .expiring-soon-row { background: #fffbeb !important; }
-  .w-full { width: 100%; }
-  .d-inline-block { display: inline-block; }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  footer { background: var(--darker); color: var(--text-muted); padding: 50px 0 30px; border-top: 1px solid var(--border); }
+  footer .logo { margin-bottom: 16px; display: inline-block; }
+  footer p { font-size: 13px; margin-top: 18px; }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 34px; }
+    .hero p { font-size: 17px; }
+    .nav-links { gap: 18px; font-size: 13px; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .row { flex-direction: column; }
+    .col-6 { flex: 1 1 100%; }
+    .search-box { max-width: 100%; }
+    .modal { width: 94%; margin: 20px; padding: 24px; }
+    .actions { flex-direction: column; align-items: stretch; }
+    .actions .btn { width: 100%; justify-content: center; }
+  }
 </style>
 </head>
 <body>
@@ -121,8 +316,8 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div id="authLinks">
-      <a href="#login" class="btn btn-outline">Sign Up</a>
-      <a href="#login" class="btn btn-primary">Login</a>
+      <a href="#login" class="btn btn-outline" onclick="app.auth.open()">Sign Up</a>
+      <a href="#login" class="btn btn-primary" onclick="app.auth.open()">Login</a>
     </div>
     <div id="userLinks" class="hidden">
       <span id="userName" style="color:#fff; font-weight:600; margin-right:12px;"></span>
@@ -138,14 +333,14 @@
   <div class="container">
     <h1>Manage Your <span>Gym</span> the Smart Way</h1>
     <p>Complete membership, fee, attendance and workout plan management for fitness studios. Multi-tenant SaaS ready.</p>
-    <a href="#signup" class="btn btn-primary">Start Free Trial</a>
-    <a href="#login" class="btn btn-outline" style="margin-left:12px;">Login</a>
+    <a href="#signup" class="btn btn-primary" onclick="document.getElementById('signupModal').classList.add('open')">Start Free Trial</a>
+    <a href="#login" class="btn btn-outline" style="margin-left:12px;" onclick="app.auth.open()">Login</a>
   </div>
 </section>
 
 <section id="about" class="features">
   <div class="container">
-    <h2>About FitGym SaaS</h2>
+    <h2 style="text-align:center; font-size:34px; color:var(--text); margin-bottom:40px; font-weight:800;">About FitGym SaaS</h2>
     <div class="grid-3">
       <div class="feature-card">
         <h3>Multi-Tenant Ready</h3>
@@ -165,7 +360,7 @@
 
 <section id="features" class="features">
   <div class="container">
-    <h2>Features</h2>
+    <h2 style="text-align:center; font-size:34px; color:var(--text); margin-bottom:40px; font-weight:800;">Features</h2>
     <div class="grid-3">
       <div class="feature-card">
         <h3>Memberships</h3>
@@ -195,9 +390,9 @@
   </div>
 </section>
 
-<section id="services" class="pricing">
+<section id="services" style="padding:80px 0;">
   <div class="container">
-    <h2>Pricing & Services</h2>
+    <h2 style="text-align:center; font-size:34px; color:var(--text); margin-bottom:40px; font-weight:800;">Pricing & Services</h2>
     <div class="grid-3">
       <div class="pricing-card">
         <h3>Starter Gym</h3>
@@ -209,7 +404,7 @@
           <li>Attendance logs</li>
           <li>Email support</li>
         </ul>
-        <a href="#signup" class="btn btn-primary btn-sm mt-20 d-inline-block">Subscribe</a>
+        <a href="#signup" class="btn btn-primary btn-sm mt-20 d-inline-block" onclick="document.getElementById('signupModal').classList.add('open')">Subscribe</a>
       </div>
       <div class="pricing-card popular">
         <h3>Pro Gym</h3>
@@ -221,7 +416,7 @@
           <li>Printable reports</li>
           <li>Priority support</li>
         </ul>
-        <a href="#signup" class="btn btn-primary btn-sm mt-20 d-inline-block">Subscribe</a>
+        <a href="#signup" class="btn btn-primary btn-sm mt-20 d-inline-block" onclick="document.getElementById('signupModal').classList.add('open')">Subscribe</a>
       </div>
       <div class="pricing-card">
         <h3>Enterprise</h3>
@@ -239,9 +434,9 @@
   </div>
 </section>
 
-<section id="contact" class="contact">
+<section id="contact" style="padding:80px 0;">
   <div class="container">
-    <h2>Contact Us</h2>
+    <h2 style="text-align:center; font-size:34px; color:var(--text); margin-bottom:40px; font-weight:800;">Contact Us</h2>
     <div class="row">
       <div class="col-6">
         <form id="contactForm" onsubmit="app.contactForm.submit(event)">
@@ -257,13 +452,13 @@
             <label>Message</label>
             <textarea name="message" required rows="4"></textarea>
           </div>
-          <button type="submit" class="btn btn-primary">Send Message</button>
+          <button type="submit" class="btn btn-primary w-full">Send Message</button>
         </form>
         <div id="contactMsg" class="alert hidden"></div>
       </div>
       <div class="col-6">
         <div class="card">
-          <h3>Get in Touch</h3>
+          <h3 style="margin-top:0; color:var(--text);">Get in Touch</h3>
           <p><strong>Email:</strong> support@fitgymsaas.pk</p>
           <p><strong>Phone:</strong> +92 300 1234567</p>
           <p><strong>Address:</strong> Karachi, Pakistan</p>
@@ -304,8 +499,8 @@
         </select>
       </div>
       <button type="submit" class="btn btn-primary w-full" id="authBtn">Login</button>
-      <p style="margin-top:12px; text-align:center; font-size:13px; color:#6b7280;">
-        Don't have an account? <a href="#signup" onclick="app.auth.close(); app.pages.show('signup')" style="color:#2563eb;">Sign up</a>
+      <p style="margin-top:16px; text-align:center; font-size:13px; color:var(--text-muted);">
+        Don't have an account? <a href="#signup" onclick="app.auth.close(); document.getElementById('signupModal').classList.add('open')" style="color:var(--primary);">Sign up</a>
       </p>
     </form>
   </div>
@@ -314,7 +509,7 @@
 <!-- Signup Modal -->
 <div class="modal-overlay" id="signupModal">
   <div class="modal">
-    <span class="close-modal" onclick="app.signup.close()">&times;</span>
+    <span class="close-modal" onclick="document.getElementById('signupModal').classList.remove('open')">&times;</span>
     <h3>Create Gym Account</h3>
     <form id="signupForm" onsubmit="app.signup.submit(event)">
       <div class="form-group">
@@ -338,8 +533,8 @@
         <input type="text" name="city" required>
       </div>
       <button type="submit" class="btn btn-primary w-full">Create Account</button>
-      <p style="margin-top:12px; text-align:center; font-size:13px; color:#6b7280;">
-        Already have an account? <a href="#login" onclick="app.signup.close(); app.auth.open()" style="color:#2563eb;">Login</a>
+      <p style="margin-top:16px; text-align:center; font-size:13px; color:var(--text-muted);">
+        Already have an account? <a href="#login" onclick="document.getElementById('signupModal').classList.remove('open'); app.auth.open()" style="color:var(--primary);">Login</a>
       </p>
     </form>
   </div>
