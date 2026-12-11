@@ -1,0 +1,44 @@
+<section id="reportsPage" class="hidden">
+  <div class="container">
+    <div class="page-header">
+      <h1>Printable Reports</h1>
+      <p>Export membership, payment and attendance reports</p>
+    </div>
+
+    <div id="globalAlert" class="alert hidden"></div>
+
+    <div class="actions mb-20">
+      <button class="btn btn-primary" onclick="app.reports.print()">🖨️ Print All Reports</button>
+    </div>
+
+    <div class="printable no-print">
+      <h2>Membership Report</h2>
+      <table class="print-table">
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Phone</th><th>Expiry</th><th>Status</th></tr>
+        </thead>
+        <tbody id="reportMembers"></tbody>
+      </table>
+    </div>
+
+    <div class="printable no-print mt-20">
+      <h2>Payment Report</h2>
+      <table class="print-table">
+        <thead>
+          <tr><th>Member</th><th>Amount</th><th>Date</th><th>Method</th><th>Status</th></tr>
+        </thead>
+        <tbody id="reportPayments"></tbody>
+      </table>
+    </div>
+
+    <div class="printable no-print mt-20">
+      <h2>Attendance Report</h2>
+      <table class="print-table">
+        <thead>
+          <tr><th>Member</th><th>Date</th><th>Status</th></tr>
+        </thead>
+        <tbody id="reportAttendance"></tbody>
+      </table>
+    </div>
+  </div>
+</section>

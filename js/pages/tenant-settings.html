@@ -1,0 +1,36 @@
+<section id="tenantSettingsPage" class="hidden">
+  <div class="container">
+    <div class="page-header">
+      <h1>My Subscription</h1>
+      <p>Manage your gym's billing and payment status</p>
+    </div>
+
+    <div id="globalAlert" class="alert hidden"></div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Subscription Details</h3>
+      <p><strong>Gym:</strong> <span id="tenantName"></span></p>
+      <p><strong>Email:</strong> <span id="tenantEmail"></span></p>
+      <p><strong>Plan:</strong> <span id="tenantPlan"></span></p>
+      <p><strong>Payment Status:</strong> <span id="tenantStatus"></span></p>
+      <p><strong>Valid Until:</strong> <span id="tenantEnd"></span></p>
+    </div>
+
+    <div id="tenantBlocked" class="card alert alert-danger hidden">
+      <h3 style="margin-top:0;">🔒 Access Blocked</h3>
+      <p>Your subscription is unpaid or expired. Please pay PKR 6,000/month to reactivate your gym.</p>
+    </div>
+
+    <div id="tenantPaymentOptions" class="card hidden">
+      <h3 style="margin-top:0;">Make Payment (PKR 6,000/month)</h3>
+      <p>Choose a payment method. In this demo, selecting a method activates your subscription immediately.</p>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="app.tenantSettings.simulatePayment('jazzcash')">Pay via JazzCash</button>
+        <button class="btn btn-outline" onclick="app.tenantSettings.simulatePayment('easypaisa')">Pay via EasyPaisa</button>
+        <button class="btn btn-outline" onclick="app.tenantSettings.simulatePayment('card')">Pay via Card</button>
+        <button class="btn btn-outline" onclick="app.tenantSettings.simulatePayment('bank')">Request Bank Transfer Approval</button>
+      </div>
+      <p style="margin-top:12px; font-size:13px; color:#6b7280;">Super admin can approve bank transfers from the Admin Panel.</p>
+    </div>
+  </div>
+</section>

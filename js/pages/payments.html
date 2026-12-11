@@ -1,0 +1,74 @@
+<section id="paymentsPage" class="hidden">
+  <div class="container">
+    <div class="page-header">
+      <h1>Fees & Payments</h1>
+      <p>Record and track member payments</p>
+    </div>
+
+    <div id="globalAlert" class="alert hidden"></div>
+
+    <div class="search-box">
+      <input type="text" id="paymentSearch" placeholder="Search by member, amount or method...">
+      <button class="btn btn-primary">Search</button>
+    </div>
+
+    <div class="actions mb-20">
+      <button class="btn btn-primary" onclick="app.payments.openAdd()">+ Record Payment</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Member</th>
+          <th>Amount</th>
+          <th>Date</th>
+          <th>Method</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="paymentsList"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Payment Modal -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal">
+    <span class="close-modal" onclick="document.getElementById('paymentModal').classList.remove('open')">&times;</span>
+    <h3 id="paymentModalTitle">Record Payment</h3>
+    <form id="paymentForm" onsubmit="app.payments.submit(event)">
+      <input type="hidden" id="paymentId" name="paymentId">
+      <div class="form-group">
+        <label>Member</label>
+        <select id="paymentMemberId" name="paymentMemberId" required></select>
+      </div>
+      <div class="form-group">
+        <label>Amount (PKR)</label>
+        <input type="number" id="paymentAmount" name="paymentAmount" required>
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="paymentDate" name="paymentDate" required>
+      </div>
+      <div class="form-group">
+        <label>Method</label>
+        <select id="paymentMethod" name="paymentMethod">
+          <option value="cash">Cash</option>
+          <option value="jazzcash">JazzCash</option>
+          <option value="easypaisa">EasyPaisa</option>
+          <option value="card">Card</option>
+          <option value="bank">Bank Transfer</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select id="paymentStatus" name="paymentStatus">
+          <option value="paid">Paid</option>
+          <option value="pending">Pending</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary w-full">Save Payment</button>
+    </form>
+  </div>
+</div>

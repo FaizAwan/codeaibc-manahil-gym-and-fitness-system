@@ -1,0 +1,67 @@
+<section id="membersPage" class="hidden">
+  <div class="container">
+    <div class="page-header">
+      <h1>Members</h1>
+      <p>Add, edit, delete and search gym members</p>
+    </div>
+
+    <div id="globalAlert" class="alert hidden"></div>
+
+    <div class="search-box">
+      <input type="text" id="memberSearch" placeholder="Search by name, email or phone...">
+      <button class="btn btn-primary">Search</button>
+    </div>
+
+    <div class="actions mb-20">
+      <button class="btn btn-primary" onclick="app.members.openAdd()">+ Add Member</button>
+      <a href="#reports" class="btn btn-outline">Print Report</a>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Plan</th>
+          <th>Expiry Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="membersList"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Member Modal -->
+<div class="modal-overlay" id="memberModal">
+  <div class="modal">
+    <span class="close-modal" onclick="document.getElementById('memberModal').classList.remove('open')">&times;</span>
+    <h3 id="memberModalTitle">Add Member</h3>
+    <form id="memberForm" onsubmit="app.members.submit(event)">
+      <input type="hidden" id="memberId" name="memberId">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="memberName" name="memberName" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="memberEmail" name="memberEmail" required>
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="text" id="memberPhone" name="memberPhone" required>
+      </div>
+      <div class="form-group">
+        <label>Membership Plan</label>
+        <select id="memberPlanId" name="memberPlanId" required></select>
+      </div>
+      <div class="form-group">
+        <label>Expiry Date</label>
+        <input type="date" id="memberExpiry" name="memberExpiry" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-full">Save Member</button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,47 @@
+<section id="dashboard" class="hidden">
+  <div class="container">
+    <div class="page-header">
+      <h1>Dashboard <span class="tenant-badge" id="tenantBadge"></span></h1>
+      <p>Overview of your gym's key metrics</p>
+    </div>
+
+    <div id="globalAlert" class="alert hidden"></div>
+
+    <div class="dashboard-grid">
+      <div class="stat-card">
+        <h3 id="statTotalMembers">0</h3>
+        <p>Total Members</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="statActiveMembers">0</h3>
+        <p>Active Memberships</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="statExpiredMembers">0</h3>
+        <p>Expired Memberships</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="statRevenue">PKR 0</h3>
+        <p>Total Revenue</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="statTodayAttendance">0</h3>
+        <p>Today's Attendance</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">⚠️ Expired Memberships</h3>
+      <div id="expiredMembersList"></div>
+    </div>
+
+    <div class="row mt-20">
+      <div class="col-6">
+        <a href="#members" class="btn btn-primary w-full btn-sm">Manage Members</a>
+      </div>
+      <div class="col-6">
+        <a href="#payments" class="btn btn-primary w-full btn-sm">Record Payment</a>
+      </div>
+    </div>
+  </div>
+</section>

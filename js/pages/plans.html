@@ -1,0 +1,60 @@
+<section id="plansPage" class="hidden">
+  <div class="container">
+    <div class="page-header">
+      <h1>Membership Plans</h1>
+      <p>Create and manage gym membership plans</p>
+    </div>
+
+    <div id="globalAlert" class="alert hidden"></div>
+
+    <div class="search-box">
+      <input type="text" id="planSearch" placeholder="Search plans by name or description...">
+      <button class="btn btn-primary">Search</button>
+    </div>
+
+    <div class="actions mb-20">
+      <button class="btn btn-primary" onclick="app.plans.openAdd()">+ Add Plan</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Plan Name</th>
+          <th>Price</th>
+          <th>Duration</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="plansList"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Plan Modal -->
+<div class="modal-overlay" id="planModal">
+  <div class="modal">
+    <span class="close-modal" onclick="document.getElementById('planModal').classList.remove('open')">&times;</span>
+    <h3 id="planModalTitle">Add Plan</h3>
+    <form id="planForm" onsubmit="app.plans.submit(event)">
+      <input type="hidden" id="planId" name="planId">
+      <div class="form-group">
+        <label>Plan Name</label>
+        <input type="text" id="planName" name="planName" required>
+      </div>
+      <div class="form-group">
+        <label>Price (PKR)</label>
+        <input type="number" id="planPrice" name="planPrice" required>
+      </div>
+      <div class="form-group">
+        <label>Duration</label>
+        <input type="text" id="planDuration" name="planDuration" placeholder="e.g. 1 month" required>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="planDesc" name="planDesc" rows="3"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary w-full">Save Plan</button>
+    </form>
+  </div>
+</div>

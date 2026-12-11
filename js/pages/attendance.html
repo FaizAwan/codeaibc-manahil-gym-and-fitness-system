@@ -1,0 +1,58 @@
+<section id="attendancePage" class="hidden">
+  <div class="container">
+    <div class="page-header">
+      <h1>Attendance</h1>
+      <p>Mark and track daily member attendance</p>
+    </div>
+
+    <div id="globalAlert" class="alert hidden"></div>
+
+    <div class="search-box">
+      <input type="text" id="attendanceSearch" placeholder="Search by member name...">
+      <button class="btn btn-primary">Search</button>
+    </div>
+
+    <div class="actions mb-20">
+      <button class="btn btn-primary" onclick="app.attendance.openAdd()">+ Mark Attendance</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Member</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="attendanceList"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Attendance Modal -->
+<div class="modal-overlay" id="attendanceModal">
+  <div class="modal">
+    <span class="close-modal" onclick="document.getElementById('attendanceModal').classList.remove('open')">&times;</span>
+    <h3 id="attendanceModalTitle">Mark Attendance</h3>
+    <form id="attendanceForm" onsubmit="app.attendance.submit(event)">
+      <input type="hidden" id="attendanceId" name="attendanceId">
+      <div class="form-group">
+        <label>Member</label>
+        <select id="attendanceMemberId" name="attendanceMemberId" required></select>
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="attendanceDate" name="attendanceDate" required>
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select id="attendanceStatus" name="attendanceStatus">
+          <option value="present">Present</option>
+          <option value="absent">Absent</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary w-full">Save Attendance</button>
+    </form>
+  </div>
+</div>
