@@ -104,6 +104,8 @@
   .empty-state h3 { color: #374151; margin-bottom: 8px; }
   .expired-row { background: #fef2f2 !important; }
   .expiring-soon-row { background: #fffbeb !important; }
+  .w-full { width: 100%; }
+  .d-inline-block { display: inline-block; }
 </style>
 </head>
 <body>
@@ -118,9 +120,16 @@
       <li><a href="#services">Services</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <div>
-      <a href="#signup" class="btn btn-outline">Sign Up</a>
+    <div id="authLinks">
+      <a href="#login" class="btn btn-outline">Sign Up</a>
       <a href="#login" class="btn btn-primary">Login</a>
+    </div>
+    <div id="userLinks" class="hidden">
+      <span id="userName" style="color:#fff; font-weight:600; margin-right:12px;"></span>
+      <a href="#dashboard" id="navOwner" class="btn btn-sm btn-outline" style="margin-right:8px;">Owner Dashboard</a>
+      <a href="#trainer" id="navTrainer" class="btn btn-sm btn-outline" style="margin-right:8px;">Trainer Dashboard</a>
+      <a href="#member" id="navMember" class="btn btn-sm btn-outline">Member Dashboard</a>
+      <a href="#" id="logoutBtn" class="btn btn-sm btn-danger">Logout</a>
     </div>
   </div>
 </nav>
@@ -246,7 +255,7 @@
           </div>
           <div class="form-group">
             <label>Message</label>
-            textarea name="message" required rows="4"></textarea>
+            <textarea name="message" required rows="4"></textarea>
           </div>
           <button type="submit" class="btn btn-primary">Send Message</button>
         </form>
